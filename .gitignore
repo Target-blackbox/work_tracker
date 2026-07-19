@@ -1,0 +1,38 @@
+# Node modules
+node_modules/
+
+# Expo temporary files
+.expo/
+dist/
+web-build/
+
+# SQLite databases (local development copies)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Local user/system files
+.DS_Store
+Thumbs.db
+
+# Backups and local builds
+*.zip
+*.tar.gz
+*.ipa
+*.apk
+*.aab
+WorkVault/Backups/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# Env configuration
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
