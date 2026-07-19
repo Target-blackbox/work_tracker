@@ -1,6 +1,6 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 import JSZip from 'jszip';
 import { getEntriesByDate, db } from '../database/sqlite';
 import { BASE_DIR, PHOTOS_DIR, AUDIO_DIR, DOCS_DIR, ensureDirExists } from './storage';

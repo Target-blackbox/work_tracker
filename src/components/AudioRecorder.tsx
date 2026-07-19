@@ -228,7 +228,7 @@ export const AudioRecorder: React.FC<AudioRecorderProps> = ({ onRecordingSaved, 
         <View style={styles.waveformContainer}>
           {waveform.map((height, index) => (
             <View
-              key={index}
+              {...({ key: index } as any)}
               style={[
                 styles.waveBar,
                 {
@@ -362,7 +362,6 @@ const styles = StyleSheet.create({
     width: 6,
     borderRadius: 3,
     marginHorizontal: 3,
-    transition: 'height 0.1s ease',
   },
   timer: {
     fontSize: 32,

@@ -264,7 +264,10 @@ export default function DashboardScreen() {
                   const barHeight = Math.max(pct * chartHeight, 8); // Minimum 8px height so bar displays
 
                   return (
-                    <View key={monthData.month} style={styles.chartBarCol}>
+                    <View
+                      {...({ key: monthData.month } as any)}
+                      style={styles.chartBarCol}
+                    >
                       <View style={styles.barWrapper}>
                         <Text style={[styles.barValueText, { color: colors.text }]}>
                           {monthData.count}

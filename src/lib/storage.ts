@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 // Base directory path for WorkVault files
 export const BASE_DIR = `${FileSystem.documentDirectory}WorkVault/`;
@@ -118,7 +118,7 @@ const getDirSize = async (dirPath: string): Promise<number> => {
     for (const file of files) {
       const fileInfo = await FileSystem.getInfoAsync(`${dirPath}${file}`);
       if (fileInfo.exists && !fileInfo.isDirectory) {
-        size += fileInfo.size;
+        size += (fileInfo as any).size ?? 0; // safe cast for FS type compatibility
       }
     }
     return size;
@@ -148,7 +148,7 @@ export const getStorageInfo = async (): Promise<StorageInfo> => {
     const dbPath = `${dbDir}workvault.db`;
     const dbInfo = await FileSystem.getInfoAsync(dbPath);
     if (dbInfo.exists) {
-      dbSize = dbInfo.size;
+      dbSize = (dbInfo as any).size ?? 0; // safe cast for FS type compatibility
     }
   } catch (e) {
     // Ignore

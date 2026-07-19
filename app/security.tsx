@@ -118,7 +118,7 @@ export default function SecurityScreen() {
 
   const renderKey = (val: string) => (
     <TouchableOpacity
-      key={val}
+      {...({ key: val } as any)}
       style={[styles.keypadBtn, { backgroundColor: colors.surfaceVariant }]}
       onPress={() => handleKeyPress(val)}
     >
@@ -150,7 +150,7 @@ export default function SecurityScreen() {
       <View style={styles.dotsContainer}>
         {Array.from({ length: pinLength }).map((_, i) => (
           <View
-            key={i}
+            {...({ key: i } as any)}
             style={[
               styles.dot,
               {

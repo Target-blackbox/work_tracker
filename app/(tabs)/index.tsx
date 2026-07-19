@@ -115,7 +115,7 @@ export default function TimelineScreen() {
             const isActive = selectedProject === proj;
             return (
               <TouchableOpacity
-                key={proj}
+                {...({ key: proj } as any)}
                 style={[
                   styles.chip,
                   {

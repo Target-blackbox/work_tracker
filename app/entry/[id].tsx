@@ -591,7 +591,7 @@ export default function EditEntryScreen() {
               const active = selectedProject === proj;
               return (
                 <TouchableOpacity
-                  key={proj}
+                  {...({ key: proj } as any)}
                   style={[
                     styles.projectPill,
                     {
@@ -621,7 +621,7 @@ export default function EditEntryScreen() {
               const active = selectedTags.includes(tag);
               return (
                 <TouchableOpacity
-                  key={tag}
+                  {...({ key: tag } as any)}
                   style={[
                     styles.tagPill,
                     {

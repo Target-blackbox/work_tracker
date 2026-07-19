@@ -103,7 +103,12 @@ export default function CalendarScreen() {
   // Render day cell
   const renderDayCell = (cell: typeof calendarCells[0], index: number) => {
     if (!cell.dateStr || !cell.label) {
-      return <View key={`empty-${index}`} style={styles.dayCell} />;
+      return (
+        <View
+          {...({ key: `empty-${index}` } as any)}
+          style={styles.dayCell}
+        />
+      );
     }
 
     const isSelected = cell.dateStr === selectedDate;
@@ -112,7 +117,7 @@ export default function CalendarScreen() {
 
     return (
       <TouchableOpacity
-        key={cell.dateStr}
+        {...({ key: cell.dateStr } as any)}
         style={[
           styles.dayCell,
           isSelected && [styles.selectedDayCell, { backgroundColor: colors.primary }],
@@ -166,7 +171,10 @@ export default function CalendarScreen() {
         {/* Days of Week Header */}
         <View style={styles.daysOfWeekRow}>
           {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
-            <Text key={d} style={[styles.dayOfWeekText, { color: colors.textMuted }]}>
+            <Text
+              {...({ key: d } as any)}
+              style={[styles.dayOfWeekText, { color: colors.textMuted }]}
+            >
               {d}
             </Text>
           ))}
@@ -175,7 +183,10 @@ export default function CalendarScreen() {
         {/* Month grid */}
         <View style={styles.grid}>
           {calendarRows.map((row, rIdx) => (
-            <View key={`row-${rIdx}`} style={styles.weekRow}>
+            <View
+              {...({ key: `row-${rIdx}` } as any)}
+              style={styles.weekRow}
+            >
               {row.map((cell, cIdx) => renderDayCell(cell, rIdx * 7 + cIdx))}
             </View>
           ))}

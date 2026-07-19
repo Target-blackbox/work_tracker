@@ -355,7 +355,7 @@ export default function SettingsScreen() {
               const active = themeSetting === theme;
               return (
                 <TouchableOpacity
-                  key={theme}
+                  {...({ key: theme } as any)}
                   style={[
                     styles.themeBtn,
                     active && [styles.themeBtnActive, { borderColor: colors.primary }],
@@ -619,7 +619,7 @@ export default function SettingsScreen() {
                 const displayH = h.toString().padStart(2, '0') + ':00';
                 return (
                   <TouchableOpacity
-                    key={h}
+                    {...({ key: h } as any)}
                     style={[styles.pickerTimeRow, { borderBottomColor: colors.border }]}
                     onPress={() => handleUpdateTime(h, 0)}
                   >

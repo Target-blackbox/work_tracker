@@ -77,7 +77,10 @@ export const TimelineCard: React.FC<TimelineCardProps> = ({ entry, isLast = fals
         {entry.tags.length > 0 && (
           <View style={styles.tagContainer}>
             {entry.tags.map((tag) => (
-              <View key={tag} style={[styles.tagBadge, { backgroundColor: colors.background, borderColor: colors.border }]}>
+              <View
+                {...({ key: tag } as any)}
+                style={[styles.tagBadge, { backgroundColor: colors.background, borderColor: colors.border }]}
+              >
                 <Text style={[styles.tagText, { color: colors.textMuted }]}>{tag}</Text>
               </View>
             ))}

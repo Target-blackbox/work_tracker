@@ -559,7 +559,7 @@ export default function NewEntryScreen() {
               const active = selectedProject === proj;
               return (
                 <TouchableOpacity
-                  key={proj}
+                  {...({ key: proj } as any)}
                   style={[
                     styles.projectPill,
                     {
@@ -594,7 +594,7 @@ export default function NewEntryScreen() {
               const active = selectedTags.includes(tag);
               return (
                 <TouchableOpacity
-                  key={tag}
+                  {...({ key: tag } as any)}
                   style={[
                     styles.tagPill,
                     {
@@ -681,7 +681,7 @@ export default function NewEntryScreen() {
 
             <TouchableOpacity
               style={[styles.attachmentTrigger, { backgroundColor: colors.surfaceCard, borderColor: colors.border }]}
-              onPress={handleUploadDocument}
+              onPress={() => handleUploadDocument()}
             >
               <FileUp size={20} color={colors.accent} />
               <Text style={[styles.attachmentTriggerText, { color: colors.text }]}>Document</Text>

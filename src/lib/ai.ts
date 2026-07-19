@@ -1,5 +1,5 @@
 import { Attachment, WorkEntry } from '../database/sqlite';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 /**
  * Generate a summary for a work entry.
